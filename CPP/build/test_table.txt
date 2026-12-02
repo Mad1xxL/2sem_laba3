@@ -1,0 +1,7 @@
+3
+cherry
+3
+apple
+1
+banana
+2

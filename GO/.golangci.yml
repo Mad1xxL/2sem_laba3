@@ -1,0 +1,23 @@
+# Настройки линтера golangci-lint (формат версии 2).
+# Кроме стандартного набора (errcheck, govet, ineffassign, staticcheck, unused)
+# включены проверки стиля, ошибок и сложности кода
+version: "2"
+
+linters:
+  default: standard
+  enable:
+    - revive      # стиль Go: имена, комментарии к экспортируемым именам
+    - gocritic    # подозрительные и неоптимальные конструкции
+    - errorlint   # правильная работа с обёрнутыми ошибками (errors.Is / %w)
+    - unconvert   # лишние преобразования типов
+    - prealloc    # срезы, которые можно создать сразу нужного размера
+    - gocyclo     # слишком сложные функции
+    - unparam     # неиспользуемые параметры и результаты
+  settings:
+    gocyclo:
+      min-complexity: 15
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
